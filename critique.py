@@ -1,6 +1,7 @@
 import os
 from langchain_anthropic import ChatAnthropic
 from state import PortfolioState
+from style_rules import DASH_RULE
 
 MAX_RETRIES = 3
 
@@ -22,11 +23,12 @@ def critique(state: PortfolioState) -> dict:
     prompt = f"""You are reviewing a project card for a developer portfolio website.
 
 Evaluate the card against these criteria:
-1. **Accuracy** — does it correctly reflect the repo's purpose and tech stack?
-2. **Structure** — does it use the correct Tailwind CSS classes (bg-white/dark:bg-gray-800, rounded-xl, shadow-md, p-6, text-xl font-semibold, text-sm text-gray-500, list-disc list-inside, text-blue-500 hover:underline)?
-3. **Length** — description should be 2-3 sentences, 2-3 bullet points, not more
-4. **No raw README** — should NOT just be a copy of the README intro
-5. **GitHub link** — must include a working link to each repo URL
+1. **Accuracy**: does it correctly reflect the repo's purpose and tech stack?
+2. **Structure**: does it use the correct Tailwind CSS classes (bg-white/dark:bg-gray-800, rounded-xl, shadow-md, p-6, text-xl font-semibold, text-sm text-gray-500, list-disc list-inside, text-blue-500 hover:underline)?
+3. **Length**: description should be 2-3 sentences, 2-3 bullet points, not more
+4. **No raw README**: should NOT just be a copy of the README intro
+5. **GitHub link**: must include a working link to each repo URL
+6. **Dashes**: {DASH_RULE} Reject the card if it contains an em dash or an en dash.
 
 REPO INFO:
 Name: {repo['name']}

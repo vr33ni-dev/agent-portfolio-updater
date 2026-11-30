@@ -1,6 +1,7 @@
 import os
 from langchain_anthropic import ChatAnthropic
 from state import PortfolioState
+from style_rules import DASH_RULE
 
 llm = ChatAnthropic(
     model="claude-sonnet-4-20250514",
@@ -77,10 +78,12 @@ def generate_summary(state: PortfolioState) -> dict:
 Based on the following repo info, generate a short, compelling project card in HTML.
 The card should include:
 - Project name as a heading
-- Tech stack as a subtitle line (e.g. "Python · LangGraph · API Integration") — keep technical terms in English
+- Tech stack as a subtitle line (e.g. "Python · LangGraph · API Integration"), keeping technical terms in English
 - A 2-3 sentence description that sounds professional (not just the README intro)
 - A bullet list of 2-3 key highlights
 {github_instr}
+
+Writing style: {DASH_RULE}
 
 REPO INFO:
 Name: {repo['name']}
