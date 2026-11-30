@@ -27,6 +27,8 @@ from dotenv import load_dotenv
 from github import Github, Auth
 from langchain_anthropic import ChatAnthropic
 
+from style_rules import DASH_RULE
+
 load_dotenv()
 
 PORTFOLIO_REPO = "vr33ni/portfolio"
@@ -113,6 +115,7 @@ def _translate(llm: ChatAnthropic, section: str, lang: str) -> str:
         f'- Also keep these words in English (do not translate): '
         f'"cloud", "cloud platforms", "third-party APIs", "bugs".\n'
         f'- {formality}\n'
+        f'- {DASH_RULE}\n'
         f'- Return only the HTML. No markdown, no backticks, no explanation.\n\n'
         f'{section_trimmed}'
     )
@@ -237,7 +240,7 @@ def _sync_file(llm: ChatAnthropic, portfolio, en_filename: str, ref: str) -> dic
                     f'Improve this {lang_label} HTML translation based on the feedback.\n\n'
                     f'Translation:\n{translated}\n\n'
                     f'Feedback: {feedback}\n\n'
-                    f'Note: {formality_note} '
+                    f'Note: {formality_note} {DASH_RULE} '
                     f'Keep these words in English: "cloud", "cloud platforms", "third-party APIs", "bugs".\n\n'
                     f'Return only the updated HTML. No markdown, no backticks.'
                 ).content.strip()

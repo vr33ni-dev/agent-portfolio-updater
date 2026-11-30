@@ -34,6 +34,7 @@ from langchain_anthropic import ChatAnthropic
 from update_portfolio import _extract_repo_urls, PORTFOLIO_FILES, MARKER
 from create_pr import PR_REVIEWER
 from read_repo import _fetch_code_context, _fetch_subdir_readmes
+from style_rules import DASH_RULE
 
 # ===== CONFIGURE THIS =====
 PORTFOLIO_REPO = "vr33ni/portfolio"
@@ -561,6 +562,7 @@ def _fix_card_content_inplace(g: Github, llm: ChatAnthropic, fetched: dict) -> l
                         f'- Replace only the <p class="mb-4">...</p> and <ul ...>...</ul> sections.\n'
                         f'- Description: 2-3 sentences. Bullets: 2-3 items.\n'
                         f'- Write in English.\n'
+                        f'- {DASH_RULE}\n'
                         f'- Return the FULL card HTML. No markdown, no backticks, no explanation.'
                         f'{extra}'
                     ).content.strip()
@@ -573,10 +575,11 @@ def _fix_card_content_inplace(g: Github, llm: ChatAnthropic, fetched: dict) -> l
                     response = llm.invoke(
                         f'You are reviewing a rewritten portfolio project card.\n\n'
                         f'Evaluate against these criteria:\n'
-                        f'1. Accuracy — correctly reflects the repo(s) purpose and tech stack\n'
-                        f'2. Length — description 2-3 sentences, 2-3 bullet points (not more)\n'
-                        f'3. No raw README copy — must be a concise portfolio write-up\n'
-                        f'4. Structure — uses correct Tailwind CSS classes\n\n'
+                        f'1. Accuracy: correctly reflects the repo(s) purpose and tech stack\n'
+                        f'2. Length: description 2-3 sentences, 2-3 bullet points (not more)\n'
+                        f'3. No raw README copy: must be a concise portfolio write-up\n'
+                        f'4. Structure: uses correct Tailwind CSS classes\n'
+                        f'5. Dashes: {DASH_RULE}\n\n'
                         f'READMEs:\n{readme_str[:2000]}\n\n'
                         f'Code context:\n{code_str[:1000]}\n\n'
                         f'CARD:\n{card_chunk}\n\n'
@@ -621,6 +624,7 @@ def _fix_card_content_inplace(g: Github, llm: ChatAnthropic, fetched: dict) -> l
                             f'Feedback: {feedback}\n\n'
                             f'Rules:\n'
                             f'- Never change any permalink, href, src, id, anchor target, or URL slug.\n'
+                            f'- {DASH_RULE}\n'
                             f'- Return the FULL updated card HTML only. No markdown, no backticks.'
                         ).content.strip()
                         if not _preserves_protected_attrs(en_new_card, improved):
@@ -693,6 +697,7 @@ def _fix_card_content_inplace(g: Github, llm: ChatAnthropic, fetched: dict) -> l
                         f'- Never change any permalink, href, src, id, anchor target, or URL slug.\n'
                         f'- Replace only the <p class="mb-4">...</p> and <ul ...>...</ul> sections.\n'
                         f'- {lang_instruction}\n'
+                        f'- {DASH_RULE}\n'
                         f'- Return the FULL card HTML. No markdown, no backticks, no explanation.'
                     ).content.strip()
                     if not _preserves_protected_attrs(file_parts[card_idx], new_card):
@@ -1259,6 +1264,7 @@ def _handle_drift_interactive(
             f"- Preserve the exact HTML structure and Tailwind CSS classes.\n"
             f"- If YAML front matter is present, do not change the permalink line.\n"
             f"- Never change any permalink, href, src, id, anchor target, or URL slug.\n"
+            f"- {DASH_RULE}\n"
             f"- Return ONLY the updated card HTML, no markdown, no backticks.\n\n"
             f"CURRENT ENGLISH CARD:\n{original_body}\n"
         ).content.strip()
@@ -1343,6 +1349,7 @@ def _handle_drift_interactive(
             f"- Preserve the exact HTML structure and Tailwind CSS classes.\n"
             f"- If YAML front matter is present, do not change the permalink line.\n"
             f"- Never change any permalink, href, src, id, anchor target, or URL slug.\n"
+            f"- {DASH_RULE}\n"
             f"- Return ONLY the translated card HTML, no markdown, no backticks.\n"
             f"{extra}\n"
             f"ENGLISH CARD:\n{en_body}\n"
